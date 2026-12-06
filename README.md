@@ -50,7 +50,7 @@ git clone https://github.com/hababaa-end/lintas-khatulistiwa.git
 cd lintas-khatulistiwa
 
 
-##
+##ALTER
 Open index.html in a browser, or serve the folder with any static server
 (e.g. the VS Code Live Server extension).
 
