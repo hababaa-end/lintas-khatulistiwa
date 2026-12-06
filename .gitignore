@@ -1,0 +1,13 @@
+# File bawaan sistem operasi
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Pengaturan pribadi editor
+.vscode/
+
+# File sementara
+*.log
+# File installer / program — jangan pernah ikut ke repo
+*.exe
+*.msi
