@@ -81,7 +81,10 @@ body.terkunci{overflow:hidden}
 
 /* ---------- Navbar ---------- */
 .navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--tinggi-nav);transition:background .3s,box-shadow .3s}
-.navbar.padat{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(10,61,98,.10)}
+.navbar.padat{box-shadow:0 4px 20px rgba(10,61,98,.10)}
+
+.navbar.padat::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:-1}
 .navbar-dalam{height:var(--tinggi-nav);display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem}
 .logo-mark{width:34px;height:34px}
@@ -398,8 +401,10 @@ body.terkunci{overflow:hidden}
 }
 @media (max-width:860px){
   .nav-toggle{display:flex}
-  .nav-menu{position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:#fff;z-index:99;flex-direction:column;
-    align-items:stretch;justify-content:flex-start;padding:90px 26px 30px;gap:6px;transform:translateX(105%);transition:transform .35s cubic-bezier(.22,.8,.3,1);box-shadow:-10px 0 40px rgba(10,61,98,.2)}
+    .nav-menu{position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:#fff;z-index:99;flex-direction:column;
+    align-items:stretch;justify-content:flex-start;padding:calc(var(--tinggi-nav) + 18px) 26px 30px;gap:6px;
+    overflow-y:auto;transform:translateX(105%);transition:transform .35s cubic-bezier(.22,.8,.3,1);
+    box-shadow:-10px 0 40px rgba(10,61,98,.2)}
   .nav-menu.terbuka{transform:translateX(0)}
   .nav-link{padding:13px 16px;font-size:1rem;border-radius:12px}
   .nav-link.aktif::after{display:none}
