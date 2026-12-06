@@ -49,7 +49,9 @@ Typography: Plus Jakarta Sans & Caveat (Google Fonts). No framework, no bundler.
 git clone https://github.com/hababaa-end/lintas-khatulistiwa.git
 cd lintas-khatulistiwa
 
+
+##
 Open index.html in a browser, or serve the folder with any static server
 (e.g. the VS Code Live Server extension).
 
-eleased under the MIT License. See LICENSE
+Released under the MIT License. See LICENSE
