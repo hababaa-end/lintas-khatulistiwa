@@ -369,6 +369,51 @@ function pasangScrollspy() {
   $$("main section[id]").forEach(function (s) { io.observe(s); });
 }
 
+/* ================= TEMA TERANG / GELAP ================= */
+function pasangTema() {
+  const tombol = $("#temaToggle");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function bacaSimpanan() {
+    try { return localStorage.getItem("lk-tema"); } catch (e) { return null; }
+  }
+  function simpanTema(tema) {
+    try { localStorage.setItem("lk-tema", tema); } catch (e) {}
+  }
+  function terapkan(tema) {
+    const gelap = tema === "dark";
+    root.setAttribute("data-theme", gelap ? "dark" : "light");
+    if (tombol) {
+      tombol.setAttribute("aria-pressed", String(gelap));
+      tombol.setAttribute("aria-label", gelap ? "Ubah ke mode terang" : "Ubah ke mode gelap");
+      tombol.setAttribute("title", gelap ? "Ubah ke mode terang" : "Ubah ke mode gelap");
+    }
+  }
+
+  const awal = root.getAttribute("data-theme") || bacaSimpanan() || (media && media.matches ? "dark" : "light");
+  terapkan(awal);
+
+  if (tombol) {
+    tombol.addEventListener("click", function () {
+      const sekarang = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const berikut = sekarang === "dark" ? "light" : "dark";
+      terapkan(berikut);
+      simpanTema(berikut);
+      tampilToast(berikut === "dark" ? "Mode gelap diaktifkan." : "Mode terang diaktifkan.", "info");
+    });
+  }
+
+  if (media && media.addEventListener) {
+    media.addEventListener("change", function (e) {
+      const tersimpan = bacaSimpanan();
+      if (tersimpan !== "dark" && tersimpan !== "light") {
+        terapkan(e.matches ? "dark" : "light");
+      }
+    });
+  }
+}
+
 /* ================= NAVIGASI & EFEK GULIR ================= */
 function pasangNavigasi() {
   const navbar = $("#navbar"), menu = $("#navMenu"), toggle = $("#navToggle"), overlay = $("#navOverlay"), keAtas = $("#keAtas");
@@ -474,6 +519,7 @@ function pasangForm() {
 
 /* ================= MULAI ================= */
 document.addEventListener("DOMContentLoaded", function () {
+  pasangTema();
   isiKonfig();
   renderChips(); renderGrid(); renderUnggulan(); renderLayanan(); renderTestimoni(); renderFooterDestinasi();
   pasangForm(); pasangCarousel(); pasangTestimoni();
