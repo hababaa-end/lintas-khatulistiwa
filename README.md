@@ -56,6 +56,4 @@ Open index.html in a browser, or serve the folder with any static server
 
 Released under the MIT License. See LICENSE
 
-Test <123>
-<thead></thead>
-<masuk 123, test 123></masuk>
+***
